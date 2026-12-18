@@ -1,8 +1,14 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
+vi.mock('../../src/lib/analytics', () => ({
+  track: vi.fn(),
+  onFlags: (cb) => cb((flag) => flag === 'show-urgent-filter'),
+}));
+
 import App from '../../src/App';
+import { track } from '../../src/lib/analytics';
 
 async function addTask(user, title, priority) {
   await user.type(screen.getByLabelText('Назва завдання'), title);
@@ -18,6 +24,7 @@ describe('App (інтеграція компонентів, хука, логік
 
     expect(screen.getByText('Підготувати звіт')).toBeInTheDocument();
     expect(JSON.parse(localStorage.getItem('unidone.tasks'))).toHaveLength(1);
+    expect(track).toHaveBeenCalledWith('task_created', expect.objectContaining({ priority: 'high' }));
   });
 
   it('показує помилку валідації для порожньої назви', async () => {
@@ -38,11 +45,14 @@ describe('App (інтеграція компонентів, хука, логік
 
     await user.click(screen.getByRole('button', { name: 'Виконані' }));
     expect(screen.getAllByTestId('task-item')).toHaveLength(1);
-    expect(within(screen.getByRole('list')).getByText('Перше')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Лише термінові' }));
+    expect(within(screen.getByRole('list')).getByText('Друге')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Усі' }));
     await user.click(screen.getByLabelText('Видалити: Друге'));
     expect(screen.queryByText('Друге')).not.toBeInTheDocument();
+    expect(track).toHaveBeenCalledWith('task_deleted', expect.any(Object));
   });
 
   it('відновлює завдання з localStorage після перезавантаження', () => {

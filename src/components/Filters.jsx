@@ -4,12 +4,14 @@ const FILTERS = [
   { id: 'completed', label: 'Виконані' },
 ];
 
-export default function Filters({ value, onChange }) {
+export default function Filters({ value, onChange, showUrgent }) {
+  const items = showUrgent ? [...FILTERS, { id: 'urgent', label: 'Лише термінові' }] : FILTERS;
   return (
     <div className="filters" role="group" aria-label="Фільтр завдань">
-      {FILTERS.map((f) => (
+      {items.map((f) => (
         <button
           key={f.id}
+          id={f.id === 'urgent' ? 'urgent-btn' : undefined}
           className={value === f.id ? 'active' : ''}
           aria-pressed={value === f.id}
           onClick={() => onChange(f.id)}

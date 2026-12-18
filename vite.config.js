@@ -3,6 +3,9 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
   plugins: [react()],
+  build: {
+    sourcemap: 'hidden', // карти коду для Sentry, але без посилання в бандлі
+  },
   test: {
     environment: 'jsdom',
     globals: true,

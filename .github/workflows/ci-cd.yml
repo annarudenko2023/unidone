@@ -1,0 +1,68 @@
+name: CI/CD Pipeline
+
+# Тригери: push у main/develop та кожен Pull Request
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+jobs:
+  build-and-test:
+    name: build-and-test
+    runs-on: ubuntu-latest # віртуальна машина (runner) GitHub
+
+    steps:
+      - name: Checkout коду
+        uses: actions/checkout@v4
+
+      - name: Встановлення Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Встановлення залежностей
+        run: npm ci
+
+      - name: Лінтинг (ESLint)
+        run: npm run lint
+
+      - name: Unit та інтеграційні тести
+        run: npm run test:unit
+
+      - name: Звіт про покриття
+        run: npm run test:coverage
+
+      - name: Продуктова збірка
+        run: npm run build
+        env:
+          VITE_POSTHOG_KEY: ${{ secrets.VITE_POSTHOG_KEY }}
+          VITE_SENTRY_DSN: ${{ secrets.VITE_SENTRY_DSN }}
+
+      - name: Збереження артефакту dist/
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+  e2e:
+    name: e2e
+    needs: build-and-test # E2E запускаються лише після успішних unit-тестів
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Встановлення браузера Playwright
+        run: npx playwright install --with-deps chromium
+      - name: E2E тести
+        run: npm run test:e2e
+      - name: Звіт Playwright
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report

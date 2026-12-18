@@ -103,3 +103,8 @@ export function isOverdue(task, today = new Date()) {
   const todayStr = today.toISOString().slice(0, 10);
   return task.deadline < todayStr;
 }
+
+/** Кількість прострочених завдань. */
+export function countOverdue(tasks, today = new Date()) {
+  return tasks.filter((task) => isOverdue(task, today)).length;
+}

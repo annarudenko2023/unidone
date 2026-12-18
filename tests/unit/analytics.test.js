@@ -7,11 +7,13 @@ vi.mock('posthog-js', () => ({
     capture: vi.fn(),
     onFeatureFlags: vi.fn((cb) => cb()),
     isFeatureEnabled: vi.fn((flag) => flag === 'show-urgent-filter'),
+    identify: vi.fn(),
+    reset: vi.fn(),
   },
 }));
 
 import posthog from 'posthog-js';
-import { initAnalytics, track, onFlags, _resetAnalytics } from '../../src/lib/analytics';
+import { initAnalytics, track, onFlags, identify, _resetAnalytics } from '../../src/lib/analytics';
 
 describe('analytics', () => {
   beforeEach(() => {
@@ -49,5 +51,13 @@ describe('analytics', () => {
     const cb = vi.fn();
     onFlags(cb);
     expect(cb.mock.calls[0][0]('show-urgent-filter')).toBe(false);
+  });
+
+  it('ідентифікує користувача при вході та скидає при виході', () => {
+    initAnalytics({ VITE_POSTHOG_KEY: 'phc_test' });
+    identify({ id: 'u1', email: 'a@b.c', segment: 'student' });
+    expect(posthog.identify).toHaveBeenCalledWith('u1', { email: 'a@b.c', segment: 'student' });
+    identify(null);
+    expect(posthog.reset).toHaveBeenCalled();
   });
 });

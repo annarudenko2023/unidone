@@ -5,6 +5,7 @@ export default defineConfig({
   plugins: [react()],
   build: {
     sourcemap: 'hidden', // карти коду для Sentry, але без посилання в бандлі
+    chunkSizeWarningLimit: 1000, // PostHog + Sentry SDK збільшують бандл
   },
   test: {
     environment: 'jsdom',

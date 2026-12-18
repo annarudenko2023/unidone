@@ -3,11 +3,13 @@ import TaskForm from './components/TaskForm';
 import TaskList from './components/TaskList';
 import Filters from './components/Filters';
 import StatsBar from './components/StatsBar';
+import ErrorTrigger from './components/ErrorTrigger';
 import { useTasks } from './hooks/useTasks';
 import { filterTasks, getStats, sortTasks } from './lib/tasks';
 import { onFlags } from './lib/analytics';
 
 const APP_STATUS = import.meta.env.VITE_APP_STATUS || 'development';
+const SHOW_DEBUG = import.meta.env.VITE_SHOW_DEBUG === 'true';
 
 export default function App() {
   const { tasks, addTask, toggle, remove } = useTasks();
@@ -39,6 +41,7 @@ export default function App() {
           Режим: {APP_STATUS}
         </span>
         <span>v{import.meta.env.VITE_APP_VERSION || '0.1.0'}</span>
+        {SHOW_DEBUG && <ErrorTrigger />}
       </footer>
     </div>
   );

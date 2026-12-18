@@ -5,6 +5,7 @@ import {
   filterTasks,
   getStats,
   isOverdue,
+  countOverdue,
   sortTasks,
   toggleTask,
   validateTitle,
@@ -144,5 +145,18 @@ describe('generateId', () => {
     expect(typeof id).toBe('string');
     expect(id.length).toBeGreaterThan(8);
     expect(generateId(undefined)).not.toBe(id);
+  });
+});
+
+describe('countOverdue', () => {
+  it('рахує лише невиконані прострочені завдання', () => {
+    const today = new Date('2026-12-18T10:00:00Z');
+    const tasks = [
+      { deadline: '2026-12-01', completed: false },
+      { deadline: '2026-12-01', completed: true },
+      { deadline: '2026-12-30', completed: false },
+      { deadline: null, completed: false },
+    ];
+    expect(countOverdue(tasks, today)).toBe(1);
   });
 });

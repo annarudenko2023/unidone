@@ -1,6 +1,10 @@
 # UniDone
 
+[![CI/CD Pipeline](https://github.com/<USERNAME>/unidone/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/<USERNAME>/unidone/actions/workflows/ci-cd.yml)
+
 **UniDone** — простий трекер студентських завдань: додавай лаби, курсові й дедлайни, став пріоритети та відстежуй прогрес.
+
+🌐 **Live Demo:** https://unidone.vercel.app <!-- замініть на свій Production URL з Vercel -->
 
 ## Ідея MVP
 

@@ -1,6 +1,6 @@
 # UniDone
 
-[![CI/CD Pipeline](https://github.com/<USERNAME>/unidone/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/<USERNAME>/unidone/actions/workflows/ci-cd.yml)
+[![CI/CD Pipeline](https://github.com/annarudenko2023/unidone/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/annarudenko2023/unidone/actions/workflows/ci-cd.yml)
 
 **UniDone** — простий трекер студентських завдань: додавай лаби, курсові й дедлайни, став пріоритети та відстежуй прогрес.
 
@@ -29,7 +29,7 @@
 ## Запуск
 
 ```bash
-git clone https://github.com/<USERNAME>/unidone.git
+git clone https://github.com/annarudenko2023/unidone.git
 cd unidone
 npm install
 cp .env.example .env   # додайте ключі PostHog / Sentry (необов'язково)

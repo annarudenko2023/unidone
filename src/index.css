@@ -203,3 +203,7 @@ footer {
   font-size: 13px;
   color: #5b6275;
 }
+.overdue-count {
+  color: var(--high);
+  font-weight: 600;
+}

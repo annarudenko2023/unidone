@@ -6,7 +6,7 @@ import StatsBar from './components/StatsBar';
 import ErrorTrigger from './components/ErrorTrigger';
 import UserBadge from './components/UserBadge';
 import { useTasks } from './hooks/useTasks';
-import { filterTasks, getStats, sortTasks } from './lib/tasks';
+import { countOverdue, filterTasks, getStats, sortTasks } from './lib/tasks';
 import { onFlags } from './lib/analytics';
 
 const APP_STATUS = import.meta.env.VITE_APP_STATUS || 'development';
@@ -36,7 +36,7 @@ export default function App() {
       </header>
       <main>
         <TaskForm onAdd={addTask} />
-        <StatsBar stats={stats} />
+        <StatsBar stats={stats} overdue={countOverdue(tasks)} />
         <Filters value={filter} onChange={setFilter} showUrgent={showUrgent} />
         <TaskList tasks={visible} onToggle={toggle} onDelete={remove} />
       </main>

@@ -1,4 +1,4 @@
-export default function StatsBar({ stats }) {
+export default function StatsBar({ stats, overdue = 0 }) {
   return (
     <div className="stats" data-testid="stats">
       <span>
@@ -8,6 +8,11 @@ export default function StatsBar({ stats }) {
         <div className="progress-fill" style={{ width: `${stats.progress}%` }} />
       </div>
       <span>{stats.progress}%</span>
+      {overdue > 0 && (
+        <span className="overdue-count" title="Невиконані завдання з дедлайном у минулому" aria-live="polite">
+          Прострочено: {overdue}
+        </span>
+      )}
     </div>
   );
 }

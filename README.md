@@ -4,7 +4,7 @@
 
 **UniDone** — простий трекер студентських завдань: додавай лаби, курсові й дедлайни, став пріоритети та відстежуй прогрес.
 
-🌐 **Live Demo:** https://unidone.vercel.app <!-- замініть на свій Production URL з Vercel -->
+🌐 **Live Demo:** https://unidone-nine.vercel.app
 
 ## Ідея MVP
 

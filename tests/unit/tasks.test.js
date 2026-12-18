@@ -8,6 +8,7 @@ import {
   sortTasks,
   toggleTask,
   validateTitle,
+  generateId,
   MAX_TITLE_LENGTH,
 } from '../../src/lib/tasks';
 
@@ -131,5 +132,17 @@ describe('isOverdue', () => {
   it('виконане або без дедлайну не вважається простроченим', () => {
     expect(isOverdue({ deadline: '2026-12-01', completed: true }, today)).toBe(false);
     expect(isOverdue({ deadline: null, completed: false }, today)).toBe(false);
+  });
+});
+
+describe('generateId', () => {
+  it('використовує crypto.randomUUID, якщо він є', () => {
+    expect(generateId({ randomUUID: () => 'uuid-1' })).toBe('uuid-1');
+  });
+  it('має запасний варіант для старих браузерів без randomUUID', () => {
+    const id = generateId({});
+    expect(typeof id).toBe('string');
+    expect(id.length).toBeGreaterThan(8);
+    expect(generateId(undefined)).not.toBe(id);
   });
 });

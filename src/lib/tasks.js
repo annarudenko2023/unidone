@@ -6,6 +6,12 @@ export const MAX_TITLE_LENGTH = 120;
 
 const PRIORITY_WEIGHT = { high: 3, medium: 2, low: 1 };
 
+/** Генерує id; crypto.randomUUID немає в Safari < 15.4 та поза HTTPS. */
+export function generateId(cryptoApi = globalThis.crypto) {
+  if (cryptoApi && typeof cryptoApi.randomUUID === 'function') return cryptoApi.randomUUID();
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
 /** Перевіряє назву завдання. Повертає текст помилки або null. */
 export function validateTitle(title) {
   if (typeof title !== 'string' || title.trim().length === 0) {
@@ -20,7 +26,7 @@ export function validateTitle(title) {
 /** Створює нове завдання. idGenerator і now можна підмінити в тестах. */
 export function createTask(
   { title, priority = 'medium', category = 'study', deadline = null },
-  { idGenerator = () => crypto.randomUUID(), now = () => Date.now() } = {},
+  { idGenerator = () => generateId(), now = () => Date.now() } = {},
 ) {
   const error = validateTitle(title);
   if (error) throw new Error(error);

@@ -13,12 +13,12 @@ jobs:
 
     steps:
       - name: Checkout коду
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
-      - name: Встановлення Node.js 20
-        uses: actions/setup-node@v4
+      - name: Встановлення Node.js 22
+        uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Встановлення залежностей
@@ -50,10 +50,10 @@ jobs:
     needs: build-and-test # E2E запускаються лише після успішних unit-тестів
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
       - run: npm ci
       - name: Встановлення браузера Playwright

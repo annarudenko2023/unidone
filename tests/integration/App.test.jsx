@@ -2,13 +2,16 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
+vi.mock('../../src/lib/monitoring', () => ({ identifyUser: vi.fn() }));
 vi.mock('../../src/lib/analytics', () => ({
   track: vi.fn(),
+  identify: vi.fn(),
   onFlags: (cb) => cb((flag) => flag === 'show-urgent-filter'),
 }));
 
 import App from '../../src/App';
 import { track } from '../../src/lib/analytics';
+import { identifyUser } from '../../src/lib/monitoring';
 
 async function addTask(user, title, priority) {
   await user.type(screen.getByLabelText('Назва завдання'), title);
@@ -64,5 +67,14 @@ describe('App (інтеграція компонентів, хука, логік
     );
     render(<App />);
     expect(screen.getByText('Збережене')).toBeInTheDocument();
+  });
+
+  it('передає контекст користувача в Sentry при вході та очищає при виході', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: 'Увійти (демо)' }));
+    expect(identifyUser).toHaveBeenLastCalledWith(expect.objectContaining({ id: 'student-pp27-01' }));
+    await user.click(screen.getByRole('button', { name: 'Вийти' }));
+    expect(identifyUser).toHaveBeenLastCalledWith(null);
   });
 });

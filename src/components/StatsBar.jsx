@@ -8,7 +8,11 @@ export default function StatsBar({ stats, overdue = 0 }) {
         <div className="progress-fill" style={{ width: `${stats.progress}%` }} />
       </div>
       <span>{stats.progress}%</span>
-      {overdue > 0 && <span className="overdue-count">Прострочено: {overdue}</span>}
+      {overdue > 0 && (
+        <span className="overdue-count" title="Невиконані завдання з дедлайном у минулому" aria-live="polite">
+          Прострочено: {overdue}
+        </span>
+      )}
     </div>
   );
 }

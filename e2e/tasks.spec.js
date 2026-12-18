@@ -4,6 +4,7 @@ test.describe('Критичний шлях користувача', () => {
   test('створення, виконання та збереження завдання', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('heading', { name: 'UniDone' })).toBeVisible();
+    await expect(page.getByTestId('env-status')).toHaveText('Режим: production');
 
     await page.getByLabel('Назва завдання').fill('Здати лабораторну №2');
     await page.getByLabel('Пріоритет').selectOption('high');

@@ -7,7 +7,8 @@ export function initAnalytics(env = import.meta.env) {
   const key = env.VITE_POSTHOG_KEY;
   if (!key) return false;
   posthog.init(key, {
-    api_host: env.VITE_POSTHOG_HOST || 'https://eu.i.posthog.com',
+    api_host: env.VITE_POSTHOG_HOST || '/ingest', // first-party проксі через vercel.json (обхід AdBlock)
+    ui_host: 'https://eu.posthog.com',
     person_profiles: 'identified_only',
     session_recording: { maskAllInputs: true }, // маскування введених даних (PII)
   });

@@ -87,7 +87,7 @@ export function getStats(tasks) {
     total,
     done,
     active: total - done,
-    progress: total === 0 ? 0 : Math.round(((total - done) / total) * 100),
+    progress: total === 0 ? 0 : Math.round((done / total) * 100),
   };
 }
 

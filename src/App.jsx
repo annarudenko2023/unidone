@@ -4,6 +4,7 @@ import TaskList from './components/TaskList';
 import Filters from './components/Filters';
 import StatsBar from './components/StatsBar';
 import ErrorTrigger from './components/ErrorTrigger';
+import UserBadge from './components/UserBadge';
 import { useTasks } from './hooks/useTasks';
 import { filterTasks, getStats, sortTasks } from './lib/tasks';
 import { onFlags } from './lib/analytics';
@@ -27,7 +28,10 @@ export default function App() {
   return (
     <div className="app">
       <header>
-        <h1>UniDone</h1>
+        <div className="header-row">
+          <h1>UniDone</h1>
+          <UserBadge />
+        </div>
         <p className="subtitle">Трекер студентських завдань</p>
       </header>
       <main>

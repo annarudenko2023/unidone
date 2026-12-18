@@ -6,6 +6,8 @@ import StatsBar from './components/StatsBar';
 import { useTasks } from './hooks/useTasks';
 import { filterTasks, getStats, sortTasks } from './lib/tasks';
 
+const APP_STATUS = import.meta.env.VITE_APP_STATUS || 'development';
+
 export default function App() {
   const { tasks, addTask, toggle, remove } = useTasks();
   const [filter, setFilter] = useState('all');
@@ -24,6 +26,12 @@ export default function App() {
         <Filters value={filter} onChange={setFilter} />
         <TaskList tasks={visible} onToggle={toggle} onDelete={remove} />
       </main>
+      <footer>
+        <span className={`env-badge env-${APP_STATUS}`} data-testid="env-status">
+          Режим: {APP_STATUS}
+        </span>
+        <span>v{import.meta.env.VITE_APP_VERSION || '0.1.0'}</span>
+      </footer>
     </div>
   );
 }

@@ -187,3 +187,19 @@ footer {
   text-align: center;
   color: var(--high);
 }
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.login-btn,
+.user-badge button {
+  background: #e7e9f2;
+}
+.user-badge {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  color: #5b6275;
+}

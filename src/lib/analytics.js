@@ -21,6 +21,12 @@ export function track(event, properties = {}) {
   posthog.capture(event, properties);
 }
 
+export function identify(user) {
+  if (!enabled) return;
+  if (user) posthog.identify(user.id, { email: user.email, segment: user.segment });
+  else posthog.reset();
+}
+
 export function onFlags(callback) {
   if (!enabled) {
     callback(() => false);

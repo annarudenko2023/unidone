@@ -1,16 +1,24 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import TaskForm from './components/TaskForm';
 import TaskList from './components/TaskList';
 import Filters from './components/Filters';
 import StatsBar from './components/StatsBar';
 import { useTasks } from './hooks/useTasks';
 import { filterTasks, getStats, sortTasks } from './lib/tasks';
+import { onFlags } from './lib/analytics';
 
 const APP_STATUS = import.meta.env.VITE_APP_STATUS || 'development';
 
 export default function App() {
   const { tasks, addTask, toggle, remove } = useTasks();
   const [filter, setFilter] = useState('all');
+  const [showUrgent, setShowUrgent] = useState(false);
+
+  useEffect(() => {
+    // Feature flag з PostHog: show-urgent-filter
+    onFlags((isEnabled) => setShowUrgent(isEnabled('show-urgent-filter')));
+  }, []);
+
   const visible = useMemo(() => sortTasks(filterTasks(tasks, filter)), [tasks, filter]);
   const stats = useMemo(() => getStats(tasks), [tasks]);
 
@@ -23,7 +31,7 @@ export default function App() {
       <main>
         <TaskForm onAdd={addTask} />
         <StatsBar stats={stats} />
-        <Filters value={filter} onChange={setFilter} />
+        <Filters value={filter} onChange={setFilter} showUrgent={showUrgent} />
         <TaskList tasks={visible} onToggle={toggle} onDelete={remove} />
       </main>
       <footer>

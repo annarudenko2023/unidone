@@ -1,0 +1,25 @@
+# Залежності
+node_modules/
+
+# Артефакти збірки
+dist/
+build/
+coverage/
+playwright-report/
+test-results/
+
+# Логи та системні файли
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Секрети та локальні налаштування
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+.idea/
